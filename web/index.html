@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPlace - Buy & Sell Online</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-brand">
+                <h1>MarketPlace</h1>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for products..." class="search-input">
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+            
+            <div class="nav-actions">
+                <button id="cartBtn" class="nav-btn">
+                    Cart (<span id="cartCount">0</span>)
+                </button>
+                <button id="loginBtn" class="nav-btn primary">Login</button>
+                <button id="registerBtn" class="nav-btn">Register</button>
+                <button id="profileBtn" class="nav-btn" style="display: none;">Profile</button>
+                <button id="logoutBtn" class="nav-btn" style="display: none;">Logout</button>
+            </div>
+        </nav>
+        
+        <!-- Category Navigation -->
+        <div class="category-nav">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="Phones">Phones</button>
+            <button class="category-btn" data-category="Laptops">Laptops</button>
+            <button class="category-btn" data-category="Accessories">Accessories</button>
+            <button class="category-btn" data-category="Home">Home</button>
+            <button class="category-btn" data-category="Vehicles">Vehicles</button>
+            <button class="category-btn" data-category="Fashion">Fashion</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="homePage" class="page active">
+            <div class="hero-section">
+                <h2>Find Great Deals on Quality Products</h2>
+                <p>Buy and sell with confidence on Ghana's leading marketplace</p>
+            </div>
+            
+            <div class="featured-section">
+                <h3>Featured Products</h3>
+                <div id="productGrid" class="product-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Authentication Modal -->
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="loginForm" class="auth-form">
+                    <h3>Login</h3>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button id="loginSubmit" class="btn primary">Login</button>
+                    <p>Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+                </div>
+                
+                <div id="registerForm" class="auth-form" style="display: none;">
+                    <h3>Register</h3>
+                    <input type="text" id="registerName" placeholder="Full Name" required>
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+                    <input type="tel" id="registerPhone" placeholder="Phone Number" required>
+                    <button id="registerSubmit" class="btn primary">Register</button>
+                    <p>Already have an account? <a href="#" id="showLogin">Login here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <section id="cartPage" class="page">
+            <h2>Shopping Cart</h2>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="cart-summary">
+                <div class="total">Total: GHS <span id="cartTotal">0</span></div>
+                <button id="checkoutBtn" class="btn primary">Proceed to Checkout</button>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profilePage" class="page">
+            <h2>My Profile</h2>
+            <div class="profile-tabs">
+                <button class="tab-btn active" data-tab="details">Profile Details</button>
+                <button class="tab-btn" data-tab="listings">My Listings</button>
+                <button class="tab-btn" data-tab="orders">Order History</button>
+            </div>
+            
+            <div id="profileDetails" class="tab-content active">
+                <div class="profile-info">
+                    <h3>Profile Information</h3>
+                    <div id="userInfo">
+                        <!-- User info will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div id="profileListings" class="tab-content">
+                <div class="listings-header">
+                    <h3>My Listings</h3>
+                    <button id="addProductBtn" class="btn primary">Add New Product</button>
+                </div>
+                <div id="userListings" class="product-grid">
+                    <!-- User listings will be loaded here -->
+                </div>
+            </div>
+            
+            <div id="profileOrders" class="tab-content">
+                <h3>Order History</h3>
+                <div id="orderHistory">
+                    <!-- Order history will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section id="checkoutPage" class="page">
+            <h2>Checkout</h2>
+            <div class="checkout-container">
+                <div class="checkout-form">
+                    <h3>Shipping Information</h3>
+                    <input type="text" id="shippingName" placeholder="Full Name" required>
+                    <input type="text" id="shippingAddress" placeholder="Address" required>
+                    <input type="text" id="shippingCity" placeholder="City" required>
+                    <input type="tel" id="shippingPhone" placeholder="Phone Number" required>
+                    
+                    <h3>Payment Information</h3>
+                    <select id="paymentMethod" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="momo">Mobile Money</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="cash">Cash on Delivery</option>
+                    </select>
+                    
+                    <button id="placeOrderBtn" class="btn primary">Place Order</button>
+                </div>
+                
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkoutItems">
+                        <!-- Checkout items will be loaded here -->
+                    </div>
+                    <div class="checkout-total">
+                        Total: GHS <span id="checkoutTotal">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add/Edit Product Modal -->
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3 id="productModalTitle">Add New Product</h3>
+                <form id="productForm" class="product-form">
+                    <input type="hidden" id="productId">
+                    <input type="text" id="productName" placeholder="Product Name" required>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Phones">Phones</option>
+                        <option value="Laptops">Laptops</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Home">Home</option>
+                        <option value="Vehicles">Vehicles</option>
+                        <option value="Fashion">Fashion</option>
+                    </select>
+                    <input type="number" id="productPrice" placeholder="Price (GHS)" required>
+                    <textarea id="productDescription" placeholder="Product Description" required></textarea>
+                    <input type="text" id="productImage" placeholder="Image filename (e.g., item1.png)" required>
+                    <button type="submit" class="btn primary">Save Product</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
